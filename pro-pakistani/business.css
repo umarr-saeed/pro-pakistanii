@@ -1,0 +1,229 @@
+:root {
+    --primary: #0d6efd;
+    --dark: #111827;
+    --gray: #6b7280;
+    --bg: #f5f7fa;
+    --white: #ffffff;
+    --shadow: 0 15px 35px rgba(0,0,0,0.08);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--bg);
+    font-family: "Segoe UI", system-ui, sans-serif;
+    color: var(--dark);
+    line-height: 1.75;
+}
+
+/* ===== Header ===== */
+header {
+    max-width: 1100px;
+    margin: auto;
+    padding: 40px 20px 20px;
+}
+
+header h1 {
+    font-size: 2.4rem;
+    margin-bottom: 10px;
+}
+
+header h4 {
+    color: var(--gray);
+    font-weight: 500;
+}
+
+header a {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+/* ===== Hero ===== */
+.hero {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+.hero-img {
+    width: 100%;
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+}
+
+/* ===== Intro ===== */
+.intro {
+    max-width: 1000px;
+    margin: 50px auto;
+    padding: 20px;
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 30px;
+    align-items: center;
+}
+
+.intro p {
+    font-size: 17px;
+    color: #333;
+}
+
+.feature-img {
+    width: 100%;
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+}
+
+/* ===== Content Cards ===== */
+.content {
+    max-width: 1100px;
+    margin: 60px auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+}
+
+.card {
+    background: var(--white);
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    transition: all 0.35s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, transparent, rgba(13,110,253,0.1), transparent);
+    opacity: 0;
+    transition: 0.4s;
+}
+
+.card:hover::before {
+    opacity: 1;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+}
+
+.card h2 {
+    margin-bottom: 12px;
+    color: var(--primary);
+}
+
+.card p,
+.card li {
+    font-size: 15.5px;
+    color: #444;
+}
+
+.card ul {
+    padding-left: 18px;
+}
+
+/* ===== Support Section ===== */
+.support {
+    max-width: 1100px;
+    margin: 80px auto;
+    padding: 50px 20px;
+    background: linear-gradient(135deg, #0d6efd, #0047ab);
+    border-radius: 22px;
+    color: white;
+    text-align: center;
+    box-shadow: var(--shadow);
+}
+
+.support h2 {
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+.support p {
+    max-width: 700px;
+    margin: auto;
+    opacity: 0.95;
+}
+
+/* ===== Subscription Buttons ===== */
+.subscription {
+    margin: 30px 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+}
+
+.sub-btn {
+    padding: 14px 28px;
+    border-radius: 50px;
+    border: 2px solid white;
+    background: transparent;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.sub-btn:hover,
+.sub-btn.active {
+    background: white;
+    color: var(--primary);
+    transform: scale(1.05);
+}
+
+/* ===== Payment Logos ===== */
+.payment-logos {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+.pay-logo {
+    height: 45px;
+    background: white;
+    padding: 6px 12px;
+    border-radius: 8px;
+}
+
+/* ===== Footer ===== */
+footer {
+    margin-top: 80px;
+    padding: 25px;
+    background: #0b1220;
+    color: #9ca3af;
+    text-align: center;
+}
+
+/* ===== Animations ===== */
+.fade-up {
+    animation: fadeUp 0.8s ease forwards;
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 900px) {
+    .intro {
+        grid-template-columns: 1fr;
+    }
+}
